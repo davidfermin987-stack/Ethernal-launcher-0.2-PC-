@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethernal Client 0.1</title>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.3)); }
+      50% { filter: drop-shadow(0 0 25px rgba(255,255,255,0.8)); }
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url('fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+    }
+
+    /* Panel lateral */
+    .sidebar {
+      width: 90px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      animation: fadeIn 1s ease;
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      margin: 10px 0;
+      border-radius: 50%;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .icon:hover {
+      box-shadow: 0 0 15px white;
+      transform: scale(1.05);
+    }
+
+    /* Contenido principal */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    .logo {
+      width: 300px;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    .title {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .play-btn {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 1.2rem;
+      padding: 12px 40px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.4s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .play-btn:hover {
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 0 20px rgba(255,255,255,0.8);
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+      }
+      .logo {
+        width: 200px;
+      }
+      .play-btn {
+        font-size: 1rem;
+        padding: 10px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <img src="icon1.png" class="icon" alt="icono 1">
+      <img src="icon2.png" class="icon" alt="icono 2">
+    </div>
+    <img src="perfil.png" class="icon" alt="perfil">
+  </div>
+
+  <div class="main">
+    <img src="logo.png" class="logo" alt="Ethernal Logo">
+    <div class="title">Ethernal Client 0.1</div>
+    <button class="play-btn" id="playBtn">Play</button>
+  </div>
+
+  <footer>© 2025 Ethernal Studio</footer>
+
+  <script>
+    // Abrir Minecraft Bedrock directamente al servidor
+    document.getElementById('playBtn').addEventListener('click', () => {
+      window.location.href = "minecraft://?addExternalServer=Ethernal|na81.aternos.me:60240";
+    });
+  </script>
+</body>
+</html>
